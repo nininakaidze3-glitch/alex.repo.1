@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>იქნება ჩემი ვალენტინი? ❤️</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  font-family: sans-serif;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 20px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* არა ღილაკი მოძრაობისთვის */
+.no {
+  background: white;
+  color: #ff2e63;
+  position: absolute;
+}
+
+.yes, .nextBtn {
+  background: #ff2e63;
+  color: white;
+}
+
+/* გულები */
+.heart {
+  position: absolute;
+  top: -20px;
+  font-size: 24px;
+  animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+</style>
+</head>
+<body>
+
+<div id="page1">
+  <h1>იქნება ჩემი ვალენტინი? ❤️</h1>
+  <button class="yes" onclick="goToPage2()">კი 💖</button>
+  <button class="no" onmouseover="moveButton(this)">არა 🙈</button>
+</div>
+
+<div id="page2" style="display:none;">
+  <button class="nextBtn" onclick="goToPage3()">მადლობა, მიყვარხარ, წაიკითხე</button>
+</div>
+
+<div id="page3" style="display:none;">
+  <div style="font-size:1.6rem; max-width:80%; margin:0 auto;">
+    სამწუხაროდ, წელს მატერიალური საჩუქარი ვერ მოვახერხე, 
+    მაგრამ იცოდე რომ ეს ბევრად ძვირფასია ჩემთვის, მიყვარხარ უსასრულოდ, 
+    ბედნიერი ვარ რომ შენი შვილის დედა გავხდი და მინდა შენც ბედნიერი იყო ჩვენით მუდამ ❤️
+  </div>
+</div>
+
+<script>
+// მოძრაობს არა ღილაკი
+function moveButton(button) {
+  const maxX = window.innerWidth - button.offsetWidth;
+  const maxY = window.innerHeight - button.offsetHeight;
+  button.style.left = Math.random() * maxX + "px";
+  button.style.top = Math.random() * maxY + "px";
+}
+
+// გვერდ 2-ზე გადასვლა + გულების ანიმაცია
+function goToPage2() {
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("page2").style.display = "flex";
+  document.getElementById("page2").style.flexDirection = "column";
+  startHearts();
+}
+
+// ფინალურ გვერდზე გადასვლა
+function goToPage3() {
+  document.getElementById("page2").style.display = "none";
+  document.getElementById("page3").style.display = "flex";
+  document.getElementById("page3").style.justifyContent = "center";
+  document.getElementById("page3").style.alignItems = "center";
+}
+
+// გულების ანიმაცია
+function startHearts() {
+  const interval = setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }, 200);
+
+  setTimeout(() => clearInterval(interval), 5000);
+}
+</script>
+
+</body>
+</html>
